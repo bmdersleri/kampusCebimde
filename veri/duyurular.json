@@ -1,0 +1,44 @@
+[
+  {
+    "tur": "ders",
+    "baslik": "Mobil Programlama dönem projesi teslimi",
+    "metin": "Dönem projesinin son raporu 15 Ocak 2027 gününe kadar ders sayfasına yüklenmelidir. Rapor, uygulamanın alan modelini ve ekran akışını içermelidir.",
+    "tarih": "2027-01-04",
+    "dersKodu": "BLM301"
+  },
+  {
+    "tur": "sinav",
+    "baslik": "Mobil Programlama dönem sonu sınavı",
+    "metin": "Sınav kapalı kitap uygulanacaktır. Öğrenciler kimlik belgeleriyle birlikte sınavdan on beş dakika önce salonda bulunmalıdır.",
+    "tarih": "2027-01-11",
+    "dersKodu": "BLM301",
+    "salon": "D-104"
+  },
+  {
+    "tur": "sinav",
+    "baslik": "Veritabanı Yönetim Sistemleri dönem sonu sınavı",
+    "metin": "Sınav; ilişkisel cebir, normalleştirme ve SQL sorgularını kapsamaktadır. Hesap makinesi kullanılabilir.",
+    "tarih": "2027-01-13",
+    "dersKodu": "BLM303",
+    "salon": "D-201"
+  },
+  {
+    "tur": "genel",
+    "baslik": "Bahar dönemi ders ekleme-bırakma haftası",
+    "metin": "Ders ekleme ve bırakma işlemleri 15–19 Şubat 2027 tarihleri arasında öğrenci bilgi sisteminden yapılacaktır. Danışman onayı olmayan işlemler geçersiz sayılır.",
+    "tarih": "2027-02-10"
+  },
+  {
+    "tur": "ders",
+    "baslik": "Yazılım Mühendisliği vaka çalışması",
+    "metin": "Vaka çalışması grupları ilan edilmiştir. Grup değişikliği talepleri yalnızca ders sorumlusuna yazılı olarak iletilir.",
+    "tarih": "2027-03-17",
+    "dersKodu": "BLM302"
+  },
+  {
+    "tur": "genel",
+    "baslik": "Kütüphane çalışma saatleri",
+    "metin": "Sınav dönemi boyunca merkez kütüphane hafta içi 08:00–23:00 saatleri arasında açık kalacaktır.",
+    "tarih": "2027-05-24"
+  }
+]

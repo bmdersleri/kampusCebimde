@@ -1,0 +1,188 @@
+[
+  {
+    "kod": "BLM301",
+    "ad": "Mobil Programlama",
+    "kredi": 4,
+    "donem": "guz",
+    "ogretimUyesi": "Dr. Öğr. Üyesi A. Yılmaz",
+    "saatler": [
+      {
+        "gun": "pazartesi",
+        "baslangic": 9,
+        "sure": 2
+      },
+      {
+        "gun": "persembe",
+        "baslangic": 13,
+        "sure": 2
+      }
+    ]
+  },
+  {
+    "kod": "BLM303",
+    "ad": "Veritabanı Yönetim Sistemleri",
+    "kredi": 3,
+    "donem": "guz",
+    "ogretimUyesi": "Doç. Dr. B. Kaya",
+    "saatler": [
+      {
+        "gun": "sali",
+        "baslangic": 9,
+        "sure": 3
+      }
+    ]
+  },
+  {
+    "kod": "BLM305",
+    "ad": "İşletim Sistemleri",
+    "kredi": 4,
+    "donem": "guz",
+    "saatler": [
+      {
+        "gun": "carsamba",
+        "baslangic": 9,
+        "sure": 2
+      },
+      {
+        "gun": "cuma",
+        "baslangic": 9,
+        "sure": 2
+      }
+    ]
+  },
+  {
+    "kod": "BLM307",
+    "ad": "Algoritma Analizi",
+    "kredi": 3,
+    "donem": "guz",
+    "ogretimUyesi": "Prof. Dr. C. Demir",
+    "saatler": [
+      {
+        "gun": "pazartesi",
+        "baslangic": 13,
+        "sure": 3
+      }
+    ]
+  },
+  {
+    "kod": "BLM309",
+    "ad": "Bilgisayar Ağları",
+    "kredi": 3,
+    "donem": "guz",
+    "ogretimUyesi": "Dr. Öğr. Üyesi D. Çelik",
+    "saatler": [
+      {
+        "gun": "persembe",
+        "baslangic": 9,
+        "sure": 3
+      }
+    ]
+  },
+  {
+    "kod": "MAT301",
+    "ad": "Sayısal Analiz",
+    "kredi": 3,
+    "donem": "guz",
+    "ogretimUyesi": "Doç. Dr. E. Aydın",
+    "saatler": [
+      {
+        "gun": "cuma",
+        "baslangic": 13,
+        "sure": 3
+      }
+    ]
+  },
+  {
+    "kod": "BLM302",
+    "ad": "Yazılım Mühendisliği",
+    "kredi": 3,
+    "donem": "bahar",
+    "ogretimUyesi": "Prof. Dr. F. Şahin",
+    "saatler": [
+      {
+        "gun": "pazartesi",
+        "baslangic": 9,
+        "sure": 3
+      }
+    ]
+  },
+  {
+    "kod": "BLM304",
+    "ad": "Yapay Zekâ",
+    "kredi": 4,
+    "donem": "bahar",
+    "ogretimUyesi": "Dr. Öğr. Üyesi G. Arslan",
+    "saatler": [
+      {
+        "gun": "sali",
+        "baslangic": 13,
+        "sure": 2
+      },
+      {
+        "gun": "persembe",
+        "baslangic": 9,
+        "sure": 2
+      }
+    ]
+  },
+  {
+    "kod": "BLM306",
+    "ad": "Bilgisayar Mimarisi",
+    "kredi": 3,
+    "donem": "bahar",
+    "ogretimUyesi": "Doç. Dr. H. Koç",
+    "saatler": [
+      {
+        "gun": "carsamba",
+        "baslangic": 13,
+        "sure": 3
+      }
+    ]
+  },
+  {
+    "kod": "BLM308",
+    "ad": "Web Programlama",
+    "kredi": 4,
+    "donem": "bahar",
+    "ogretimUyesi": "Dr. Öğr. Üyesi A. Yılmaz",
+    "saatler": [
+      {
+        "gun": "pazartesi",
+        "baslangic": 13,
+        "sure": 2
+      },
+      {
+        "gun": "cuma",
+        "baslangic": 9,
+        "sure": 2
+      }
+    ]
+  },
+  {
+    "kod": "BLM310",
+    "ad": "Veri Madenciliği",
+    "kredi": 3,
+    "donem": "bahar",
+    "ogretimUyesi": "Prof. Dr. İ. Özdemir",
+    "saatler": [
+      {
+        "gun": "persembe",
+        "baslangic": 13,
+        "sure": 3
+      }
+    ]
+  },
+  {
+    "kod": "MUH302",
+    "ad": "Mühendislik Etiği",
+    "kredi": 2,
+    "donem": "bahar",
+    "saatler": [
+      {
+        "gun": "cuma",
+        "baslangic": 13,
+        "sure": 2
+      }
+    ]
+  }
+]
