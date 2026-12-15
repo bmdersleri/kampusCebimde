@@ -79,8 +79,12 @@ void main() {
     });
 
     test('öğretim üyesi adları kurgusal unvanlı biçimde', () {
+      final kalip = RegExp(
+        r'^(Prof\. Dr\.|Doç\. Dr\.|Dr\. Öğr\. Üyesi) '
+        r'[A-ZÇĞİÖŞÜ]\. [A-ZÇĞİÖŞÜ][a-zçğıöşü]+$',
+      );
       for (final d in ornekDersler.where((d) => d.ogretimUyesi != null)) {
-        expect(d.ogretimUyesi, isNotEmpty);
+        expect(kalip.hasMatch(d.ogretimUyesi!), isTrue, reason: d.kod);
       }
     });
 
@@ -114,6 +118,41 @@ void main() {
       expect(ornekDuyurular.whereType<SinavDuyurusu>(), isNotEmpty);
       for (final d in ornekDuyurular) {
         expect(d.tarih.year, 2027, reason: d.baslik);
+      }
+    });
+
+    test('duyurular tarih sırasında saklanır', () {
+      for (var i = 1; i < ornekDuyurular.length; i++) {
+        expect(
+          ornekDuyurular[i].tarih.isBefore(ornekDuyurular[i - 1].tarih),
+          isFalse,
+          reason: ornekDuyurular[i].baslik,
+        );
+      }
+    });
+
+    test('duyuru tarihleri dersin dönemiyle uyumlu (2026-27)', () {
+      const guzAylari = {9, 10, 11, 12, 1};
+      const baharAylari = {2, 3, 4, 5, 6};
+      for (final d in ornekDuyurular) {
+        final kod = switch (d) {
+          DersDuyurusu(:final dersKodu) => dersKodu,
+          SinavDuyurusu(:final dersKodu) => dersKodu,
+          GenelDuyuru() => null,
+        };
+        final Donem? donem;
+        if (kod != null) {
+          donem = ornekDersler.singleWhere((x) => x.kod == kod).donem;
+        } else if (d.baslik.contains('Güz')) {
+          donem = Donem.guz;
+        } else if (d.baslik.contains('Bahar')) {
+          donem = Donem.bahar;
+        } else {
+          donem = null;
+        }
+        if (donem == null) continue;
+        final aylar = donem == Donem.guz ? guzAylari : baharAylari;
+        expect(aylar, contains(d.tarih.month), reason: d.baslik);
       }
     });
 

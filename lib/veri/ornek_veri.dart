@@ -1,6 +1,6 @@
 import '../model/model.dart';
 
-/// Bölüm 4–10 ekranlarının ve sahte kaynağın kullandığı örnek katalog.
+/// Bölüm 5–10 ekranlarının ve sahte kaynağın kullandığı örnek katalog.
 /// `veri/dersler.json` ile aynı içeriktir.
 const List<Ders> ornekDersler = [
   Ders(
@@ -113,21 +113,30 @@ const List<Ders> ornekDersler = [
 
 /// `veri/duyurular.json` ile aynı içeriktir (`DateTime` const olamaz).
 final List<Duyuru> ornekDuyurular = [
+  DersDuyurusu(
+    baslik: 'Mobil Programlama dönem projesi teslimi',
+    metin: 'Dönem projesinin son raporu 15 Ocak 2027 gününe kadar ders sayfasına yüklenmelidir. Rapor, uygulamanın alan modelini ve ekran akışını içermelidir.',
+    tarih: DateTime(2027, 1, 4),
+    dersKodu: 'BLM301',
+  ),
+  SinavDuyurusu(
+    baslik: 'Mobil Programlama dönem sonu sınavı',
+    metin: 'Sınav kapalı kitap uygulanacaktır. Öğrenciler kimlik belgeleriyle birlikte sınavdan on beş dakika önce salonda bulunmalıdır.',
+    tarih: DateTime(2027, 1, 11),
+    dersKodu: 'BLM301',
+    salon: 'D-104',
+  ),
+  SinavDuyurusu(
+    baslik: 'Veritabanı Yönetim Sistemleri dönem sonu sınavı',
+    metin: 'Sınav; ilişkisel cebir, normalleştirme ve SQL sorgularını kapsamaktadır. Hesap makinesi kullanılabilir.',
+    tarih: DateTime(2027, 1, 13),
+    dersKodu: 'BLM303',
+    salon: 'D-201',
+  ),
   GenelDuyuru(
-    baslik: 'Güz dönemi ders ekleme-bırakma haftası',
+    baslik: 'Bahar dönemi ders ekleme-bırakma haftası',
     metin: 'Ders ekleme ve bırakma işlemleri 15–19 Şubat 2027 tarihleri arasında öğrenci bilgi sisteminden yapılacaktır. Danışman onayı olmayan işlemler geçersiz sayılır.',
     tarih: DateTime(2027, 2, 10),
-  ),
-  GenelDuyuru(
-    baslik: 'Kütüphane çalışma saatleri',
-    metin: 'Sınav dönemi boyunca merkez kütüphane hafta içi 08:00–23:00 saatleri arasında açık kalacaktır.',
-    tarih: DateTime(2027, 5, 24),
-  ),
-  DersDuyurusu(
-    baslik: 'Mobil Programlama proje teslim tarihi',
-    metin: 'Dönem projesinin ara raporu 19 Mart 2027 gününe kadar ders sayfasına yüklenmelidir. Rapor, uygulamanın alan modelini ve ekran akışını içermelidir.',
-    tarih: DateTime(2027, 3, 5),
-    dersKodu: 'BLM301',
   ),
   DersDuyurusu(
     baslik: 'Yazılım Mühendisliği vaka çalışması',
@@ -135,18 +144,9 @@ final List<Duyuru> ornekDuyurular = [
     tarih: DateTime(2027, 3, 17),
     dersKodu: 'BLM302',
   ),
-  SinavDuyurusu(
-    baslik: 'Mobil Programlama ara sınavı',
-    metin: 'Ara sınav kapalı kitap uygulanacaktır. Öğrenciler kimlik belgeleriyle birlikte sınavdan on beş dakika önce salonda bulunmalıdır.',
-    tarih: DateTime(2027, 4, 12),
-    dersKodu: 'BLM301',
-    salon: 'D-104',
-  ),
-  SinavDuyurusu(
-    baslik: 'Veritabanı Yönetim Sistemleri ara sınavı',
-    metin: 'Sınav; ilişkisel cebir, normalleştirme ve SQL sorgularını kapsamaktadır. Hesap makinesi kullanılabilir.',
-    tarih: DateTime(2027, 4, 14),
-    dersKodu: 'BLM303',
-    salon: 'D-201',
+  GenelDuyuru(
+    baslik: 'Kütüphane çalışma saatleri',
+    metin: 'Sınav dönemi boyunca merkez kütüphane hafta içi 08:00–23:00 saatleri arasında açık kalacaktır.',
+    tarih: DateTime(2027, 5, 24),
   ),
 ];
