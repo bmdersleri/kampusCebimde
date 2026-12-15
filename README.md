@@ -1,17 +1,25 @@
-# kampus_cebimde
+# Kampüs Cebimde
 
-A new Flutter project.
+*Flutter ile Mobil Uygulama Geliştirme* kitabının ortak uygulaması. Öğrenci
+ders kataloğunda ders arar, ders ayrıntısını, haftalık programını,
+duyuruları ve kendi ders notlarını görür. Uygulama kitap boyunca bölüm bölüm
+büyür.
 
-## Getting Started
+## Kitapla ilişkisi
 
-This project is a starting point for a Flutter application.
+Kitaptaki Dart ve YAML kod blokları bu depodan alıntıdır. Her bölümün sonundaki
+durum bir git etiketiyle saklanır: `bolum-01`, `bolum-02` … Bir bölümün kodunu
+görmek için ilgili etiketi açın:
 
-A few resources to get you started if this is your first Flutter project:
+```bash
+git checkout bolum-01
+```
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Çalıştırma
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Flutter 3.50.3 gerekir. Bağlı bir emülatör ya da telefonla (testler: `flutter test`):
+
+```bash
+flutter pub get
+flutter run
+```
