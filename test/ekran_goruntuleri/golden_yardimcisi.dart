@@ -33,15 +33,10 @@ Directory _sdkKokunuBul() {
 Future<void> yaziTipleriniYukle() async {
   final kok = _sdkKokunuBul();
   final dizin = Directory('${kok.path}/bin/cache/artifacts/material_fonts');
-  final dosyalar = dizin
-      .listSync()
-      .whereType<File>()
-      .where((f) {
-        final ad = f.uri.pathSegments.last.toLowerCase();
-        return ad.startsWith('roboto-') && ad.endsWith('.ttf');
-      })
-      .toList()
-    ..sort((a, b) => a.path.compareTo(b.path));
+  final dosyalar = dizin.listSync().whereType<File>().where((f) {
+    final ad = f.uri.pathSegments.last.toLowerCase();
+    return ad.startsWith('roboto-') && ad.endsWith('.ttf');
+  }).toList()..sort((a, b) => a.path.compareTo(b.path));
   if (dosyalar.isEmpty) {
     throw StateError('Roboto-*.ttf dosyası bulunamadı: ${dizin.path}');
   }
@@ -57,9 +52,7 @@ Future<void> yaziTipleriniYukle() async {
     throw StateError('MaterialIcons yazı tipi bulunamadı: ${simgeler.path}');
   }
   final simgeYukleyici = FontLoader('MaterialIcons')
-    ..addFont(
-      simgeler.readAsBytes().then((b) => ByteData.sublistView(b)),
-    );
+    ..addFont(simgeler.readAsBytes().then((b) => ByteData.sublistView(b)));
   await simgeYukleyici.load();
 }
 

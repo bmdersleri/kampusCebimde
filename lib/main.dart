@@ -1,70 +1,27 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'ekranlar/katalog_ekrani.dart';
+import 'tema.dart';
+import 'veri/katalog_kaynagi.dart';
+import 'veri/sahte_katalog_kaynagi.dart';
+
 // #region uygulama_girisi
 void main() {
-  runApp(const MyApp());
+  runApp(const KampusCebimdeUygulamasi(kaynak: SahteKatalogKaynagi()));
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class KampusCebimdeUygulamasi extends StatelessWidget {
+  const KampusCebimdeUygulamasi({super.key, required this.kaynak});
+
+  final KatalogKaynagi kaynak;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Kampüs Cebimde',
-      theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
-      ),
-      home: const MyHomePage(title: 'Kampüs Cebimde'),
+      theme: uygulamaTemasi,
+      home: KatalogEkrani(kaynak: kaynak),
     );
   }
 }
 // #endregion uygulama_girisi
-
-// #region sayac_ekrani
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  final String title;
-
-  @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      _counter++;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(widget.title),
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: .center,
-          children: [
-            const Text('Düğmeye bu kadar kez bastınız:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Artır',
-        child: const Icon(Icons.add),
-      ),
-    );
-  }
-}
-// #endregion sayac_ekrani
