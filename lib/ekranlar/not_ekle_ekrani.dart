@@ -98,7 +98,7 @@ class _NotEkleEkraniState extends State<NotEkleEkrani> {
               child: TextFormField(
                 controller: _metin,
                 focusNode: _odak,
-                validator: notuDogrula,
+                validator: (_) => notuDogrula(_metin.text),
                 maxLength: notEnUzun,
                 keyboardType: TextInputType.multiline,
                 minLines: 3,

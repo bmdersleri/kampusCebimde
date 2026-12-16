@@ -50,6 +50,25 @@ void main() {
     expect(find.text('Not kaydedildi.'), findsOneWidget);
   });
 
+  testWidgets('metin varken yeniden kurulan form boş kaydı yine reddeder', (
+    tester,
+  ) async {
+    await tester.pumpWidget(_uygulama());
+    await tester.enterText(find.byType(TextField), 'Ara sınav 3. haftada');
+    await tester.pumpWidget(_uygulama());
+
+    await tester.tap(find.text('Kaydet'));
+    await tester.pump();
+    expect(find.byType(Card), findsOneWidget);
+
+    await tester.enterText(find.byType(TextField), '');
+    await tester.tap(find.text('Kaydet'));
+    await tester.pump();
+
+    expect(find.text('Not boş olamaz.'), findsOneWidget);
+    expect(find.byType(Card), findsOneWidget);
+  });
+
   testWidgets('alan 501 ASCII karakteri 500 ile sınırlar', (tester) async {
     await tester.pumpWidget(_uygulama());
     await tester.enterText(find.byType(TextField), 'a' * 501);
