@@ -71,3 +71,19 @@ void telefonEkraniAyarla(WidgetTester tester) {
     tester.view.reset();
   });
 }
+
+/// Golden testlerinin ortak tablet ekranı: 2560×1600 fiziksel piksel,
+/// piksel oranı 2,0 (mantıksal boyut 1280×800). Gölgeler gerçek hâliyle
+/// çizilir (flutter_test varsayılan olarak onları düz siyah bloğa çevirir)
+/// ve köşedeki DEBUG şeridi gizlenir. Test bitince hepsi geri alınır.
+void tabletEkraniAyarla(WidgetTester tester) {
+  tester.view.physicalSize = const Size(2560, 1600);
+  tester.view.devicePixelRatio = 2.0;
+  debugDisableShadows = false;
+  WidgetsApp.debugAllowBannerOverride = false;
+  addTearDown(() {
+    debugDisableShadows = true;
+    WidgetsApp.debugAllowBannerOverride = true;
+    tester.view.reset();
+  });
+}
