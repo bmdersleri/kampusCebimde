@@ -2,6 +2,7 @@
 library;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kampus_cebimde/bilesenler/ders_karti.dart';
 import 'package:kampus_cebimde/main.dart';
 import 'package:kampus_cebimde/veri/sahte_katalog_kaynagi.dart';
 import 'package:material_ui/material_ui.dart';
@@ -38,6 +39,36 @@ void main() {
     await expectLater(
       find.byType(KampusCebimdeUygulamasi),
       matchesGoldenFile('goldens/ekran_katalog.png'),
+    );
+  });
+
+  testWidgets('katalog araması sonuç vermediğinde', (tester) async {
+    telefonEkraniAyarla(tester);
+    await tester.pumpWidget(
+      const KampusCebimdeUygulamasi(kaynak: SahteKatalogKaynagi()),
+    );
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.enterText(find.byType(TextField), 'fizik');
+    await tester.testTextInput.receiveAction(TextInputAction.done);
+    await tester.pumpAndSettle();
+    expect(find.text('Sonuç bulunamadı'), findsOneWidget);
+    await expectLater(
+      find.byType(KampusCebimdeUygulamasi),
+      matchesGoldenFile('goldens/ekran_katalog_bos.png'),
+    );
+  });
+
+  testWidgets('tablet kataloğunda dersler ızgarada', (tester) async {
+    tabletEkraniAyarla(tester);
+    await tester.pumpWidget(
+      const KampusCebimdeUygulamasi(kaynak: SahteKatalogKaynagi()),
+    );
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(find.byType(GridView), findsOneWidget);
+    expect(find.byType(DersKarti), findsNWidgets(12));
+    await expectLater(
+      find.byType(KampusCebimdeUygulamasi),
+      matchesGoldenFile('goldens/ekran_katalog_tablet.png'),
     );
   });
 }

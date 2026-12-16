@@ -1,0 +1,67 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:kampus_cebimde/bilesenler/ders_karti.dart';
+import 'package:kampus_cebimde/main.dart';
+import 'package:kampus_cebimde/veri/sahte_katalog_kaynagi.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../ekran_goruntuleri/golden_yardimcisi.dart';
+
+Finder kart(String kod) => find.byWidgetPredicate(
+  (widget) => widget is DersKarti && widget.ders.kod == kod,
+);
+
+Finder yildiz(String kod, IconData simge) =>
+    find.descendant(of: kart(kod), matching: find.byIcon(simge));
+
+Future<void> kataloguAc(WidgetTester tester) async {
+  telefonEkraniAyarla(tester);
+  await tester.pumpWidget(
+    const KampusCebimdeUygulamasi(kaynak: SahteKatalogKaynagi()),
+  );
+  await tester.pump(const Duration(milliseconds: 300));
+}
+
+void main() {
+  setUpAll(yaziTipleriniYukle);
+
+  testWidgets('arama kalkınca yıldız aynı dersle yeni konuma geçer', (
+    tester,
+  ) async {
+    await kataloguAc(tester);
+    await tester.enterText(find.byType(TextField), 'veri');
+    await tester.pump();
+    await tester.tap(yildiz('BLM303', Icons.star_border));
+    await tester.pump();
+    await tester.enterText(find.byType(TextField), '');
+    await tester.pump();
+    expect(yildiz('BLM303', Icons.star), findsOneWidget);
+    expect(yildiz('BLM301', Icons.star_border), findsOneWidget);
+  });
+
+  testWidgets('listeden çıkan dersin yıldızı korunmaz', (tester) async {
+    await kataloguAc(tester);
+    await tester.tap(yildiz('BLM301', Icons.star_border));
+    await tester.pump();
+    expect(yildiz('BLM301', Icons.star), findsOneWidget);
+    await tester.tap(find.text('Bahar'));
+    await tester.pump();
+    expect(kart('BLM301'), findsNothing);
+    await tester.tap(find.text('Tümü'));
+    await tester.pump();
+    expect(yildiz('BLM301', Icons.star_border), findsOneWidget);
+  });
+
+  testWidgets('önbellek bölgesinden çıkan kartın yıldızı silinir', (
+    tester,
+  ) async {
+    await kataloguAc(tester);
+    await tester.tap(yildiz('BLM301', Icons.star_border));
+    await tester.pump();
+    await tester.drag(find.byType(ListView), const Offset(0, -1100));
+    await tester.pumpAndSettle();
+    expect(kart('BLM301'), findsNothing);
+    await tester.drag(find.byType(ListView), const Offset(0, 1100));
+    await tester.pumpAndSettle();
+    expect(yildiz('BLM301', Icons.star_border), findsOneWidget);
+  });
+}
