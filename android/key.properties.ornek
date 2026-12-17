@@ -1,0 +1,5 @@
+# android/key.properties adıyla kopyalayıp doldurun. Kopyayı depoya eklemeyin.
+storePassword=<anahtar_deposu_parolasi>
+keyPassword=<anahtar_parolasi>
+keyAlias=upload
+storeFile=<anahtar_deposu_yolu>

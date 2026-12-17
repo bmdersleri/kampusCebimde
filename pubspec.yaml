@@ -27,7 +27,16 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   sqflite_common_ffi: ^2.4.8
   shared_preferences_platform_interface: ^2.4.2
+  flutter_launcher_icons: ^0.14.4
 # #endregion bagimliliklar
+
+# #region uygulama_simgesi
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/simge/kampus_cebimde.png"
+  min_sdk_android: 24
+# #endregion uygulama_simgesi
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

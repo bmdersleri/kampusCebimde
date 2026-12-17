@@ -23,3 +23,16 @@ Flutter 3.50.3 gerekir. Bağlı bir emülatör ya da telefonla (testler: `flutte
 flutter pub get
 flutter run
 ```
+
+## Sürüm derlemesi
+
+Anahtar deposunu proje dışında tutun. `android/key.properties.ornek` dosyasını
+`android/key.properties` adıyla kopyalayıp kendi değerlerinizle doldurun.
+Anahtar deposunu ve doldurulmuş dosyayı Git'e eklemeyin.
+Özellik dosyası yoksa paket hata ayıklama anahtarıyla imzalanır ve dağıtılamaz.
+İmzayı doğrulama ve telefona kurulum için kitabın 14. bölümüne bakın.
+
+```bash
+flutter build apk --release
+flutter build appbundle
+```
