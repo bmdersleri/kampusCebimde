@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-// #region veri_yukleyici
+import '../veri/kaynak_hatasi.dart';
+
 class VeriYukleyici<T> extends StatefulWidget {
   const VeriYukleyici({
     super.key,
@@ -17,34 +18,53 @@ class VeriYukleyici<T> extends StatefulWidget {
   State<VeriYukleyici<T>> createState() => _VeriYukleyiciState<T>();
 }
 
+// #region veri_yukleyici
 class _VeriYukleyiciState<T> extends State<VeriYukleyici<T>> {
-  T? _veri;
-  String? _hata;
+  late Future<T> _istek;
 
   @override
   void initState() {
     super.initState();
-    _yukle();
+    _istek = widget.yukle();
   }
 
-  Future<void> _yukle() async {
-    try {
-      final veri = await widget.yukle();
-      if (!mounted) return;
-      setState(() => _veri = veri);
-    } on Exception {
-      if (!mounted) return;
-      setState(() => _hata = widget.hataMetni);
-    }
+  void _yenidenDene() {
+    setState(() {
+      _istek = widget.yukle();
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    return switch ((_veri, _hata)) {
-      (_, final String hata) => Center(child: Text(hata)),
-      (final veri?, null) => widget.builder(context, veri),
-      (null, null) => const Center(child: CircularProgressIndicator()),
-    };
+    return FutureBuilder<T>(
+      future: _istek,
+      builder: (context, durum) {
+        if (durum.connectionState != ConnectionState.done) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        final hata = durum.error;
+        if (hata != null) {
+          final ileti = hata is KaynakHatasi ? hata.ileti : widget.hataMetni;
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(ileti, textAlign: TextAlign.center),
+                  const SizedBox(height: 16),
+                  FilledButton(
+                    onPressed: _yenidenDene,
+                    child: const Text('Yeniden dene'),
+                  ),
+                ],
+              ),
+            ),
+          );
+        }
+        return widget.builder(context, durum.data as T);
+      },
+    );
   }
 }
 // #endregion veri_yukleyici

@@ -5,7 +5,7 @@ import 'package:provider/provider.dart';
 import 'durum/favoriler_durumu.dart';
 import 'tema.dart';
 import 'veri/katalog_kaynagi.dart';
-import 'veri/sahte_katalog_kaynagi.dart';
+import 'veri/ag_katalog_kaynagi.dart';
 import 'yonlendirme.dart';
 
 // #region uygulama_girisi
@@ -14,7 +14,7 @@ void main() {
   runApp(
     MultiProvider(
       providers: [
-        Provider<KatalogKaynagi>.value(value: const SahteKatalogKaynagi()),
+        Provider<KatalogKaynagi>.value(value: AgKatalogKaynagi()),
         ChangeNotifierProvider<FavorilerDurumu>(
           create: (_) => FavorilerDurumu(),
         ),
