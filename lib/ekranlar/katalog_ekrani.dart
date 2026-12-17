@@ -1,3 +1,4 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../bilesenler/bos_durum.dart';
@@ -66,16 +67,17 @@ class _KatalogEkraniState extends State<KatalogEkrani> {
 
   // #region katalog_listesi
   Widget _liste(List<Ders> dersler) {
-    final konumlar = {
-      for (final (sira, ders) in dersler.indexed) ders.kod: sira,
-    };
+    final konumlar = {for (final (sira, ders) in dersler.indexed) ders.kod: sira};
 
-    int? yeniSira(Key anahtar) =>
-        anahtar is ValueKey<String> ? konumlar[anahtar.value] : null;
+    int? yeniSira(Key anahtar) => anahtar is ValueKey<String> ? konumlar[anahtar.value] : null;
 
     Widget kart(BuildContext context, int sira) {
       final ders = dersler[sira];
-      return DersKarti(key: ValueKey(ders.kod), ders: ders);
+      return DersKarti(
+        key: ValueKey(ders.kod),
+        ders: ders,
+        onTap: () => context.go('/katalog/ders/${ders.kod}'),
+      );
     }
 
     return LayoutBuilder(
@@ -112,11 +114,7 @@ class _KatalogEkraniState extends State<KatalogEkrani> {
         yukle: widget.kaynak.dersleriGetir,
         hataMetni: 'Katalog yüklenemedi.',
         builder: (context, dersler) {
-          final gorunen = dersleriSuz(
-            dersler,
-            arama: _arama.text,
-            donem: _donem,
-          );
+          final gorunen = dersleriSuz(dersler, arama: _arama.text, donem: _donem);
           return Column(
             children: [
               _suzgecler(),

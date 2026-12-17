@@ -5,9 +5,10 @@ import 'favori_dugmesi.dart';
 
 // #region ders_karti
 class DersKarti extends StatelessWidget {
-  const DersKarti({super.key, required this.ders});
+  const DersKarti({super.key, required this.ders, this.onTap});
 
   final Ders ders;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -16,22 +17,25 @@ class DersKarti extends StatelessWidget {
       color: tema.colorScheme.onSurfaceVariant,
     );
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(ders.ad, style: tema.textTheme.titleMedium),
-                  Text('${ders.kod} · ${ders.kredi} kredi', style: ikincilStil),
-                  Text(ders.ogretimUyesi ?? 'Atanmadı', style: ikincilStil),
-                ],
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(ders.ad, style: tema.textTheme.titleMedium),
+                    Text('${ders.kod} · ${ders.kredi} kredi', style: ikincilStil),
+                    Text(ders.ogretimUyesi ?? 'Atanmadı', style: ikincilStil),
+                  ],
+                ),
               ),
-            ),
-            const FavoriDugmesi(),
-          ],
+              const FavoriDugmesi(),
+            ],
+          ),
         ),
       ),
     );

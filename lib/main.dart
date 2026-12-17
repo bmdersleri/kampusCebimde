@@ -1,26 +1,27 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'ekranlar/katalog_ekrani.dart';
 import 'tema.dart';
-import 'veri/katalog_kaynagi.dart';
 import 'veri/sahte_katalog_kaynagi.dart';
+import 'yonlendirme.dart';
 
 // #region uygulama_girisi
 void main() {
-  runApp(const KampusCebimdeUygulamasi(kaynak: SahteKatalogKaynagi()));
+  final yonlendirici = yonlendiriciOlustur(const SahteKatalogKaynagi());
+  runApp(KampusCebimdeUygulamasi(yonlendirici: yonlendirici));
 }
 
 class KampusCebimdeUygulamasi extends StatelessWidget {
-  const KampusCebimdeUygulamasi({super.key, required this.kaynak});
+  const KampusCebimdeUygulamasi({super.key, required this.yonlendirici});
 
-  final KatalogKaynagi kaynak;
+  final GoRouter yonlendirici;
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'Kampüs Cebimde',
       theme: uygulamaTemasi,
-      home: KatalogEkrani(kaynak: kaynak),
+      routerConfig: yonlendirici,
     );
   }
 }

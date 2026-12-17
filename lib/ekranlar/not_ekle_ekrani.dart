@@ -1,16 +1,13 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../model/model.dart';
 import 'not_dogrulama.dart';
 
 class NotEkleEkrani extends StatefulWidget {
-  const NotEkleEkrani({
-    super.key,
-    required this.ders,
-    this.saat = DateTime.now,
-  });
+  const NotEkleEkrani({super.key, required this.dersKodu, this.saat = DateTime.now});
 
-  final Ders ders;
+  final String dersKodu;
   final DateTime Function() saat;
 
   @override
@@ -22,7 +19,6 @@ class _NotEkleEkraniState extends State<NotEkleEkrani> {
   final _formAnahtari = GlobalKey<FormState>();
   final _metin = TextEditingController();
   final _odak = FocusNode();
-  final List<DersNotu> _notlar = [];
 
   @override
   void dispose() {
@@ -39,15 +35,11 @@ class _NotEkleEkraniState extends State<NotEkleEkrani> {
       return;
     }
     final not = DersNotu(
-      dersKodu: widget.ders.kod,
+      dersKodu: widget.dersKodu,
       metin: _metin.text.trim(),
       tarih: widget.saat(),
     );
-    setState(() => _notlar.insert(0, not));
-    _formAnahtari.currentState!.reset();
-    _odak.unfocus();
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('Not kaydedildi.')));
+    context.pop(not);
   }
   // #endregion not_kaydet
 
@@ -61,14 +53,8 @@ class _NotEkleEkraniState extends State<NotEkleEkrani> {
         title: const Text('Not silinsin mi?'),
         content: const Text('Yazdığın metin silinecek.'),
         actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context, false),
-            child: const Text('Vazgeç'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(context, true),
-            child: const Text('Sil'),
-          ),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Vazgeç')),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Sil')),
         ],
       ),
     );
@@ -77,21 +63,53 @@ class _NotEkleEkraniState extends State<NotEkleEkrani> {
   }
   // #endregion temizle_iletisi
 
-  // #region not_formu_build
+  // #region geri_davranisi
+  Future<void> _geriIstendi(bool didPop, Object? sonuc) async {
+    if (didPop) return;
+    if (_metin.text.trim().isEmpty) {
+      context.pop();
+      return;
+    }
+
+    final cik = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Not kaydedilmedi'),
+        content: const Text('Yazdığın not silinecek.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Yazmaya devam et'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Sil ve çık'),
+          ),
+        ],
+      ),
+    );
+    if (cik == true && mounted) context.pop();
+  }
+
   @override
   Widget build(BuildContext context) {
+    return PopScope<Object?>(
+      canPop: false,
+      onPopInvokedWithResult: _geriIstendi,
+      child: _form(context),
+    );
+  }
+  // #endregion geri_davranisi
+
+  // #region not_formu_build
+  Widget _form(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('${widget.ders.kod} · Not ekle')),
+      appBar: AppBar(title: Text('${widget.dersKodu} · Not ekle')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(
-              widget.ders.ad,
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 16),
             Form(
               key: _formAnahtari,
               autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -103,10 +121,7 @@ class _NotEkleEkraniState extends State<NotEkleEkrani> {
                 keyboardType: TextInputType.multiline,
                 minLines: 3,
                 maxLines: 6,
-                decoration: const InputDecoration(
-                  labelText: 'Not',
-                  border: OutlineInputBorder(),
-                ),
+                decoration: const InputDecoration(labelText: 'Not', border: OutlineInputBorder()),
               ),
             ),
             Row(
@@ -117,22 +132,6 @@ class _NotEkleEkraniState extends State<NotEkleEkrani> {
                 FilledButton(onPressed: _kaydet, child: const Text('Kaydet')),
               ],
             ),
-            for (final not in _notlar)
-              Card(
-                child: Padding(
-                  padding: const EdgeInsets.all(12),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(not.metin),
-                      Text(
-                        not.tarihMetni,
-                        style: Theme.of(context).textTheme.bodySmall,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
           ],
         ),
       ),
