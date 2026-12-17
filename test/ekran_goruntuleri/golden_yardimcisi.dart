@@ -60,6 +60,7 @@ Future<void> yaziTipleriniYukle() async {
 /// piksel oranı 3,0 (mantıksal boyut 360×800). Gölgeler gerçek hâliyle
 /// çizilir (flutter_test varsayılan olarak onları düz siyah bloğa çevirir)
 /// ve köşedeki DEBUG şeridi gizlenir. Test bitince hepsi geri alınır.
+// #region telefon_ekrani
 void telefonEkraniAyarla(WidgetTester tester) {
   tester.view.physicalSize = const Size(1080, 2400);
   tester.view.devicePixelRatio = 3.0;
@@ -71,6 +72,7 @@ void telefonEkraniAyarla(WidgetTester tester) {
     tester.view.reset();
   });
 }
+// #endregion telefon_ekrani
 
 /// Golden testlerinin ortak tablet ekranı: 2560×1600 fiziksel piksel,
 /// piksel oranı 2,0 (mantıksal boyut 1280×800). Gölgeler gerçek hâliyle
