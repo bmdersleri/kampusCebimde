@@ -6,18 +6,23 @@ import 'durum/favoriler_durumu.dart';
 import 'tema.dart';
 import 'veri/katalog_kaynagi.dart';
 import 'veri/ag_katalog_kaynagi.dart';
+import 'veri/favori_deposu.dart';
+import 'veri/not_deposu.dart';
+import 'veri/sqlite_not_deposu.dart';
 import 'yonlendirme.dart';
 
 // #region uygulama_girisi
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final favoriler = FavorilerDurumu(PrefsFavoriDeposu());
+  await favoriler.yukle();
   final yonlendirici = yonlendiriciOlustur();
   runApp(
     MultiProvider(
       providers: [
         Provider<KatalogKaynagi>.value(value: AgKatalogKaynagi()),
-        ChangeNotifierProvider<FavorilerDurumu>(
-          create: (_) => FavorilerDurumu(),
-        ),
+        Provider<NotDeposu>.value(value: SqliteNotDeposu()),
+        ChangeNotifierProvider<FavorilerDurumu>.value(value: favoriler),
       ],
       child: KampusCebimdeUygulamasi(yonlendirici: yonlendirici),
     ),

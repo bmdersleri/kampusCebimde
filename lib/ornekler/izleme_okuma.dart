@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../durum/favoriler_durumu.dart';
+import '../veri/favori_deposu.dart';
 
 // #region izleme_okuma
 typedef CizimKaydi = void Function(String ad);
@@ -60,7 +61,7 @@ class IzlemeOkumaOrnegi extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => FavorilerDurumu(),
+      create: (_) => FavorilerDurumu(_BosFavoriDeposu()),
       child: MaterialApp(
         home: Scaffold(
           body: Column(
@@ -75,4 +76,12 @@ class IzlemeOkumaOrnegi extends StatelessWidget {
       ),
     );
   }
+}
+
+class _BosFavoriDeposu implements FavoriDeposu {
+  @override
+  Future<Set<String>> oku() async => <String>{};
+
+  @override
+  Future<void> yaz(Set<String> kodlar) async {}
 }

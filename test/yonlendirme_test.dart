@@ -9,17 +9,22 @@ import 'package:kampus_cebimde/ekranlar/not_ekle_ekrani.dart';
 import 'package:kampus_cebimde/ekranlar/program_ekrani.dart';
 import 'package:kampus_cebimde/main.dart';
 import 'package:kampus_cebimde/veri/katalog_kaynagi.dart';
+import 'package:kampus_cebimde/veri/not_deposu.dart';
 import 'package:kampus_cebimde/veri/sahte_katalog_kaynagi.dart';
 import 'package:kampus_cebimde/yonlendirme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import 'ekran_goruntuleri/golden_yardimcisi.dart';
+import 'yardimcilar/bellek_depolari.dart';
 
 const _bekleme = Duration(milliseconds: 300);
 const _notMetni = 'Ara sınav 3. haftada.';
 
-Future<GoRouter> _uygulamayiAc(WidgetTester tester) async {
+Future<GoRouter> _uygulamayiAc(
+  WidgetTester tester, {
+  BellekNotDeposu? notlar,
+}) async {
   telefonEkraniAyarla(tester);
   final yonlendirici = yonlendiriciOlustur();
   addTearDown(yonlendirici.dispose);
@@ -27,8 +32,9 @@ Future<GoRouter> _uygulamayiAc(WidgetTester tester) async {
     MultiProvider(
       providers: [
         Provider<KatalogKaynagi>.value(value: const SahteKatalogKaynagi()),
+        Provider<NotDeposu>.value(value: notlar ?? BellekNotDeposu()),
         ChangeNotifierProvider<FavorilerDurumu>(
-          create: (_) => FavorilerDurumu(),
+          create: (_) => FavorilerDurumu(BellekFavoriDeposu()),
         ),
       ],
       child: KampusCebimdeUygulamasi(yonlendirici: yonlendirici),
@@ -158,8 +164,9 @@ void main() {
       MultiProvider(
         providers: [
           Provider<KatalogKaynagi>.value(value: const SahteKatalogKaynagi()),
+          Provider<NotDeposu>.value(value: BellekNotDeposu()),
           ChangeNotifierProvider<FavorilerDurumu>(
-            create: (_) => FavorilerDurumu(),
+            create: (_) => FavorilerDurumu(BellekFavoriDeposu()),
           ),
         ],
         child: KampusCebimdeUygulamasi(yonlendirici: yonlendirici),
@@ -179,13 +186,16 @@ void main() {
   });
 
   testWidgets('kayıt sonucu ve bildirim ayrıntıda görünür', (tester) async {
-    await _uygulamayiAc(tester);
+    final notlar = BellekNotDeposu();
+    await _uygulamayiAc(tester, notlar: notlar);
     await _ayrintiyiAc(tester);
     await _notKaydet(tester);
 
     expect(find.byType(NotEkleEkrani), findsNothing);
     expect(find.text(_notMetni), findsOneWidget);
     expect(find.text('Not kaydedildi.'), findsOneWidget);
+    final kayitli = await notlar.dersinNotlari('BLM301');
+    expect(kayitli.single.metin, _notMetni);
   });
 
   testWidgets('geri isteği boş formu kapatır, dolu formda onay ister', (
@@ -217,7 +227,7 @@ void main() {
     expect(find.text('Bu derse henüz not eklenmedi.'), findsOneWidget);
   });
 
-  testWidgets('ayrıntıdan çıkınca notlar kaybolur', (tester) async {
+  testWidgets('ayrıntıdan çıkıp dönünce notlar yerinde kalır', (tester) async {
     await _uygulamayiAc(tester);
     await _ayrintiyiAc(tester);
     await _notKaydet(tester);
@@ -226,8 +236,8 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     await _ayrintiyiAc(tester);
-    expect(find.text(_notMetni), findsNothing);
-    expect(find.text('Bu derse henüz not eklenmedi.'), findsOneWidget);
+    expect(find.text(_notMetni), findsOneWidget);
+    expect(find.text('Bu derse henüz not eklenmedi.'), findsNothing);
   });
 
   testWidgets('katalogdaki yıldız ayrıntıda ve programda görünür', (

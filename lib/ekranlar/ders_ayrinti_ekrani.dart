@@ -7,6 +7,7 @@ import '../bilesenler/favori_dugmesi.dart';
 import '../bilesenler/veri_yukleyici.dart';
 import '../model/model.dart';
 import '../veri/katalog_kaynagi.dart';
+import '../veri/not_deposu.dart';
 
 class DersAyrintiEkrani extends StatefulWidget {
   const DersAyrintiEkrani({super.key, required this.kod});
@@ -18,7 +19,28 @@ class DersAyrintiEkrani extends StatefulWidget {
 }
 
 class _DersAyrintiEkraniState extends State<DersAyrintiEkrani> {
-  final List<DersNotu> _notlar = [];
+  // #region ayrinti_notlari
+  late Future<List<DersNotu>> _notlar;
+
+  @override
+  void initState() {
+    super.initState();
+    _notlar = context.read<NotDeposu>().dersinNotlari(widget.kod);
+  }
+
+  void _notlariYenile() {
+    setState(() {
+      _notlar = context.read<NotDeposu>().dersinNotlari(widget.kod);
+    });
+  }
+
+  Future<void> _notuSil(DersNotu not) async {
+    final depo = context.read<NotDeposu>();
+    await depo.sil(not.id!);
+    if (!mounted) return;
+    _notlariYenile();
+  }
+  // #endregion ayrinti_notlari
 
   // #region ayrinti_bul
   @override
@@ -58,14 +80,40 @@ class _DersAyrintiEkraniState extends State<DersAyrintiEkrani> {
               for (final saat in ders.saatler) Text(saat.metin),
               const Divider(),
               Text('Notlar', style: Theme.of(context).textTheme.titleMedium),
-              if (_notlar.isEmpty)
-                const Text('Bu derse henüz not eklenmedi.')
-              else
-                for (final not in _notlar)
-                  ListTile(
-                    title: Text(not.metin),
-                    subtitle: Text(not.tarihMetni),
-                  ),
+              // #region notlar_listesi
+              FutureBuilder<List<DersNotu>>(
+                future: _notlar,
+                builder: (context, durum) {
+                  final notlar = durum.data;
+                  if (notlar != null) {
+                    if (notlar.isEmpty) {
+                      return const Text('Bu derse henüz not eklenmedi.');
+                    }
+                    return Column(
+                      children: [
+                        for (final not in notlar)
+                          ListTile(
+                            title: Text(not.metin),
+                            subtitle: Text(not.tarihMetni),
+                            trailing: IconButton(
+                              icon: const Icon(Icons.delete_outline),
+                              tooltip: 'Notu sil',
+                              onPressed: () => _notuSil(not),
+                            ),
+                          ),
+                      ],
+                    );
+                  }
+                  if (durum.hasError) {
+                    return const Text('Notlar okunamadı.');
+                  }
+                  return const Padding(
+                    padding: EdgeInsets.all(16),
+                    child: Center(child: CircularProgressIndicator()),
+                  );
+                },
+              ),
+              // #endregion notlar_listesi
               FilledButton.icon(
                 onPressed: _notEkle,
                 icon: const Icon(Icons.note_add_outlined),
@@ -81,12 +129,15 @@ class _DersAyrintiEkraniState extends State<DersAyrintiEkrani> {
 
   // #region not_ekle_sonucu
   Future<void> _notEkle() async {
+    final depo = context.read<NotDeposu>();
     final not = await context.push<DersNotu>(
       '/katalog/ders/${widget.kod}/not-ekle',
     );
-    if (not == null || !mounted) return;
+    if (not == null) return;
 
-    setState(() => _notlar.add(not));
+    await depo.ekle(not);
+    if (!mounted) return;
+    _notlariYenile();
     ScaffoldMessenger.of(context)
         .showSnackBar(const SnackBar(content: Text('Not kaydedildi.')));
   }

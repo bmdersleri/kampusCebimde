@@ -15,6 +15,7 @@ import 'package:kampus_cebimde/yonlendirme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../yardimcilar/bellek_depolari.dart';
 import 'golden_yardimcisi.dart';
 
 Future<void> _uygulamayiAc(WidgetTester tester, MockClient istemci) async {
@@ -28,7 +29,7 @@ Future<void> _uygulamayiAc(WidgetTester tester, MockClient istemci) async {
           value: AgKatalogKaynagi(istemci: istemci),
         ),
         ChangeNotifierProvider<FavorilerDurumu>(
-          create: (_) => FavorilerDurumu(),
+          create: (_) => FavorilerDurumu(BellekFavoriDeposu()),
         ),
       ],
       child: KampusCebimdeUygulamasi(yonlendirici: yonlendirici),

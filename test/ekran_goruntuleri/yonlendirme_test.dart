@@ -6,18 +6,20 @@ import 'package:kampus_cebimde/durum/favoriler_durumu.dart';
 import 'package:kampus_cebimde/main.dart';
 import 'package:kampus_cebimde/model/model.dart';
 import 'package:kampus_cebimde/veri/katalog_kaynagi.dart';
+import 'package:kampus_cebimde/veri/not_deposu.dart';
 import 'package:kampus_cebimde/veri/ornek_veri.dart';
 import 'package:kampus_cebimde/veri/sahte_katalog_kaynagi.dart';
 import 'package:kampus_cebimde/yonlendirme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../yardimcilar/bellek_depolari.dart';
 import 'golden_yardimcisi.dart';
 
 const _bekleme = Duration(milliseconds: 300);
 
 FavorilerDurumu _butunGuzDersleri() {
-  final favoriler = FavorilerDurumu();
+  final favoriler = FavorilerDurumu(BellekFavoriDeposu());
   for (final ders in ornekDersler.donemin(Donem.guz)) {
     favoriler.degistir(ders.kod);
   }
@@ -35,6 +37,7 @@ Future<void> _uygulamayiAc(
     MultiProvider(
       providers: [
         Provider<KatalogKaynagi>.value(value: const SahteKatalogKaynagi()),
+        Provider<NotDeposu>.value(value: BellekNotDeposu()),
         ChangeNotifierProvider<FavorilerDurumu>(create: (_) => favoriler()),
       ],
       child: KampusCebimdeUygulamasi(yonlendirici: yonlendirici),
@@ -47,7 +50,7 @@ void main() {
   setUpAll(yaziTipleriniYukle);
 
   testWidgets('katalogdan ders ayrıntısı', (tester) async {
-    await _uygulamayiAc(tester, FavorilerDurumu.new);
+    await _uygulamayiAc(tester, () => FavorilerDurumu(BellekFavoriDeposu()));
     await tester.tap(find.text('Mobil Programlama'));
     await tester.pump();
     await tester.pump(_bekleme);

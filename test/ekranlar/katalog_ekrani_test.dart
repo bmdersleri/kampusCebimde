@@ -11,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../ekran_goruntuleri/golden_yardimcisi.dart';
+import '../yardimcilar/bellek_depolari.dart';
 
 class _HataliKaynak implements KatalogKaynagi {
   const _HataliKaynak();
@@ -60,7 +61,7 @@ void main() {
         providers: [
           Provider<KatalogKaynagi>.value(value: const SahteKatalogKaynagi()),
           ChangeNotifierProvider<FavorilerDurumu>(
-            create: (_) => FavorilerDurumu(),
+            create: (_) => FavorilerDurumu(BellekFavoriDeposu()),
           ),
         ],
         child: KampusCebimdeUygulamasi(yonlendirici: yonlendirici),
@@ -84,7 +85,7 @@ void main() {
         providers: [
           Provider<KatalogKaynagi>.value(value: const _HataliKaynak()),
           ChangeNotifierProvider<FavorilerDurumu>(
-            create: (_) => FavorilerDurumu(),
+            create: (_) => FavorilerDurumu(BellekFavoriDeposu()),
           ),
         ],
         child: KampusCebimdeUygulamasi(yonlendirici: yonlendirici),
@@ -106,7 +107,7 @@ void main() {
         providers: [
           Provider<KatalogKaynagi>.value(value: const SahteKatalogKaynagi()),
           ChangeNotifierProvider<FavorilerDurumu>(
-            create: (_) => FavorilerDurumu(),
+            create: (_) => FavorilerDurumu(BellekFavoriDeposu()),
           ),
         ],
         child: KampusCebimdeUygulamasi(yonlendirici: yonlendirici),
@@ -151,7 +152,7 @@ void main() {
         providers: [
           Provider<KatalogKaynagi>.value(value: const _TestKaynagi([])),
           ChangeNotifierProvider<FavorilerDurumu>(
-            create: (_) => FavorilerDurumu(),
+            create: (_) => FavorilerDurumu(BellekFavoriDeposu()),
           ),
         ],
         child: KampusCebimdeUygulamasi(yonlendirici: yonlendirici),
@@ -176,7 +177,7 @@ void main() {
             providers: [
               Provider<KatalogKaynagi>.value(value: _TestKaynagi(dersler)),
               ChangeNotifierProvider<FavorilerDurumu>(
-                create: (_) => FavorilerDurumu(),
+                create: (_) => FavorilerDurumu(BellekFavoriDeposu()),
               ),
             ],
             child: KampusCebimdeUygulamasi(yonlendirici: yonlendirici),
@@ -220,7 +221,7 @@ void main() {
         olusturulan = 0;
         await tester.pumpWidget(
           ChangeNotifierProvider<FavorilerDurumu>(
-            create: (_) => FavorilerDurumu(),
+            create: (_) => FavorilerDurumu(BellekFavoriDeposu()),
             child: MaterialApp(
               home: Scaffold(
                 body: tembel

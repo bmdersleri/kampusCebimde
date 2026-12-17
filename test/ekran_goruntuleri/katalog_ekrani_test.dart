@@ -11,6 +11,7 @@ import 'package:kampus_cebimde/yonlendirme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../yardimcilar/bellek_depolari.dart';
 import 'golden_yardimcisi.dart';
 
 void main() {
@@ -25,7 +26,7 @@ void main() {
         providers: [
           Provider<KatalogKaynagi>.value(value: const SahteKatalogKaynagi()),
           ChangeNotifierProvider<FavorilerDurumu>(
-            create: (_) => FavorilerDurumu(),
+            create: (_) => FavorilerDurumu(BellekFavoriDeposu()),
           ),
         ],
         child: KampusCebimdeUygulamasi(yonlendirici: yonlendirici),
@@ -50,7 +51,7 @@ void main() {
         providers: [
           Provider<KatalogKaynagi>.value(value: const SahteKatalogKaynagi()),
           ChangeNotifierProvider<FavorilerDurumu>(
-            create: (_) => FavorilerDurumu(),
+            create: (_) => FavorilerDurumu(BellekFavoriDeposu()),
           ),
         ],
         child: KampusCebimdeUygulamasi(yonlendirici: yonlendirici),
@@ -75,7 +76,7 @@ void main() {
         providers: [
           Provider<KatalogKaynagi>.value(value: const SahteKatalogKaynagi()),
           ChangeNotifierProvider<FavorilerDurumu>(
-            create: (_) => FavorilerDurumu(),
+            create: (_) => FavorilerDurumu(BellekFavoriDeposu()),
           ),
         ],
         child: KampusCebimdeUygulamasi(yonlendirici: yonlendirici),
@@ -101,7 +102,7 @@ void main() {
         providers: [
           Provider<KatalogKaynagi>.value(value: const SahteKatalogKaynagi()),
           ChangeNotifierProvider<FavorilerDurumu>(
-            create: (_) => FavorilerDurumu(),
+            create: (_) => FavorilerDurumu(BellekFavoriDeposu()),
           ),
         ],
         child: KampusCebimdeUygulamasi(yonlendirici: yonlendirici),

@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 import '../ekran_goruntuleri/golden_yardimcisi.dart';
+import '../yardimcilar/bellek_depolari.dart';
 
 Finder kart(String kod) => find.byWidgetPredicate(
   (widget) => widget is DersKarti && widget.ders.kod == kod,
@@ -26,7 +27,7 @@ Future<void> kataloguAc(WidgetTester tester) async {
       providers: [
         Provider<KatalogKaynagi>.value(value: const SahteKatalogKaynagi()),
         ChangeNotifierProvider<FavorilerDurumu>(
-          create: (_) => FavorilerDurumu(),
+          create: (_) => FavorilerDurumu(BellekFavoriDeposu()),
         ),
       ],
       child: KampusCebimdeUygulamasi(yonlendirici: yonlendirici),

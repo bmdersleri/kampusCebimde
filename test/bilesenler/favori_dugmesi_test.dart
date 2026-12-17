@@ -4,9 +4,11 @@ import 'package:kampus_cebimde/durum/favoriler_durumu.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../yardimcilar/bellek_depolari.dart';
+
 Widget _uygulama() {
   return ChangeNotifierProvider<FavorilerDurumu>(
-    create: (_) => FavorilerDurumu(),
+    create: (_) => FavorilerDurumu(BellekFavoriDeposu()),
     child: const MaterialApp(
       home: Scaffold(
         body: Column(

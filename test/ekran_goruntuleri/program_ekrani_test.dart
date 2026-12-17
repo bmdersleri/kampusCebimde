@@ -12,10 +12,11 @@ import 'package:kampus_cebimde/veri/sahte_katalog_kaynagi.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../yardimcilar/bellek_depolari.dart';
 import 'golden_yardimcisi.dart';
 
 FavorilerDurumu _butunGuzDersleri() {
-  final favoriler = FavorilerDurumu();
+  final favoriler = FavorilerDurumu(BellekFavoriDeposu());
   for (final ders in ornekDersler.donemin(Donem.guz)) {
     favoriler.degistir(ders.kod);
   }

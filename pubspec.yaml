@@ -17,11 +17,16 @@ dependencies:
   go_router: ^18.2.1
   provider: ^6.1.6
   http: ^1.7.0
+  shared_preferences: ^2.5.6
+  sqflite: ^2.4.7
+  path: ^1.9.1
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  sqflite_common_ffi: ^2.4.8
+  shared_preferences_platform_interface: ^2.4.2
 # #endregion bagimliliklar
 
 # For information on the generic Dart part of this file, see the

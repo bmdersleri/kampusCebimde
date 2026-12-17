@@ -10,6 +10,7 @@ import 'package:kampus_cebimde/yonlendirme.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../yardimcilar/bellek_depolari.dart';
 import 'golden_yardimcisi.dart';
 
 const _bekleme = Duration(milliseconds: 300);
@@ -42,7 +43,7 @@ void main() {
   setUpAll(yaziTipleriniYukle);
 
   testWidgets('programda üç favori güz dersi', (tester) async {
-    final favoriler = FavorilerDurumu()
+    final favoriler = FavorilerDurumu(BellekFavoriDeposu())
       ..degistir('BLM301')
       ..degistir('BLM307')
       ..degistir('BLM309');
@@ -57,7 +58,7 @@ void main() {
   });
 
   testWidgets('favori yokken boş program', (tester) async {
-    final favoriler = FavorilerDurumu();
+    final favoriler = FavorilerDurumu(BellekFavoriDeposu());
     addTearDown(favoriler.dispose);
     await _programiAc(tester, favoriler);
 
