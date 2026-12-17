@@ -44,7 +44,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
 
     await expectLater(
-      find.byType(ProgramEkrani),
+      find.byType(MaterialApp),
       matchesGoldenFile('goldens/ekran_program_telefon.png'),
     );
   });
@@ -55,7 +55,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 300));
 
     await expectLater(
-      find.byType(ProgramEkrani),
+      find.byType(MaterialApp),
       matchesGoldenFile('goldens/ekran_program_tablet.png'),
     );
   });

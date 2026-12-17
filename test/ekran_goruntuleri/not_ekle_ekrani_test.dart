@@ -27,7 +27,7 @@ void main() {
     expect(find.text('Not boş olamaz.'), findsOneWidget);
 
     await expectLater(
-      find.byType(NotEkleEkrani),
+      find.byType(MaterialApp),
       matchesGoldenFile('goldens/ekran_not_formu_hata.png'),
     );
   });
@@ -41,7 +41,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     await expectLater(
-      find.byType(NotEkleEkrani),
+      find.byType(MaterialApp),
       matchesGoldenFile('goldens/ekran_not_formu.png'),
     );
   });
