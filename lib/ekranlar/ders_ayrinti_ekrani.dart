@@ -1,15 +1,16 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../bilesenler/bos_durum.dart';
+import '../bilesenler/favori_dugmesi.dart';
 import '../bilesenler/veri_yukleyici.dart';
 import '../model/model.dart';
 import '../veri/katalog_kaynagi.dart';
 
 class DersAyrintiEkrani extends StatefulWidget {
-  const DersAyrintiEkrani({super.key, required this.kaynak, required this.kod});
+  const DersAyrintiEkrani({super.key, required this.kod});
 
-  final KatalogKaynagi kaynak;
   final String kod;
 
   @override
@@ -25,7 +26,7 @@ class _DersAyrintiEkraniState extends State<DersAyrintiEkrani> {
     return Scaffold(
       appBar: AppBar(title: Text(widget.kod)),
       body: VeriYukleyici<List<Ders>>(
-        yukle: widget.kaynak.dersleriGetir,
+        yukle: () => context.read<KatalogKaynagi>().dersleriGetir(),
         hataMetni: 'Katalog yüklenemedi.',
         builder: (context, dersler) {
           final ders = dersler.where((d) => d.kod == widget.kod).firstOrNull;
@@ -41,7 +42,17 @@ class _DersAyrintiEkraniState extends State<DersAyrintiEkrani> {
           return ListView(
             padding: const EdgeInsets.all(16),
             children: [
-              Text(ders.ad, style: Theme.of(context).textTheme.titleLarge),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      ders.ad,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                  ),
+                  FavoriDugmesi(kod: ders.kod),
+                ],
+              ),
               Text('${ders.kod} · ${ders.kredi} kredi · ${ders.donem.ad}'),
               Text(ders.ogretimUyesi ?? 'Atanmadı'),
               for (final saat in ders.saatler) Text(saat.metin),
@@ -51,7 +62,10 @@ class _DersAyrintiEkraniState extends State<DersAyrintiEkrani> {
                 const Text('Bu derse henüz not eklenmedi.')
               else
                 for (final not in _notlar)
-                  ListTile(title: Text(not.metin), subtitle: Text(not.tarihMetni)),
+                  ListTile(
+                    title: Text(not.metin),
+                    subtitle: Text(not.tarihMetni),
+                  ),
               FilledButton.icon(
                 onPressed: _notEkle,
                 icon: const Icon(Icons.note_add_outlined),
@@ -67,11 +81,14 @@ class _DersAyrintiEkraniState extends State<DersAyrintiEkrani> {
 
   // #region not_ekle_sonucu
   Future<void> _notEkle() async {
-    final not = await context.push<DersNotu>('/katalog/ders/${widget.kod}/not-ekle');
+    final not = await context.push<DersNotu>(
+      '/katalog/ders/${widget.kod}/not-ekle',
+    );
     if (not == null || !mounted) return;
 
     setState(() => _notlar.add(not));
-    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Not kaydedildi.')));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Not kaydedildi.')));
   }
   // #endregion not_ekle_sonucu
 }

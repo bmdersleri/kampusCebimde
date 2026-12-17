@@ -1,23 +1,24 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import '../durum/favoriler_durumu.dart';
 
 // #region favori_dugmesi
-class FavoriDugmesi extends StatefulWidget {
-  const FavoriDugmesi({super.key});
+class FavoriDugmesi extends StatelessWidget {
+  const FavoriDugmesi({super.key, required this.kod});
 
-  @override
-  State<FavoriDugmesi> createState() => _FavoriDugmesiState();
-}
-
-class _FavoriDugmesiState extends State<FavoriDugmesi> {
-  bool _favori = false;
+  final String kod;
 
   @override
   Widget build(BuildContext context) {
+    final favori = context.select<FavorilerDurumu, bool>(
+      (durum) => durum.favoriMi(kod),
+    );
     return IconButton(
-      icon: Icon(_favori ? Icons.star : Icons.star_border),
-      color: _favori ? Theme.of(context).colorScheme.primary : null,
-      tooltip: _favori ? 'Favorilerden çıkar' : 'Favorilere ekle',
-      onPressed: () => setState(() => _favori = !_favori),
+      icon: Icon(favori ? Icons.star : Icons.star_border),
+      color: favori ? Theme.of(context).colorScheme.primary : null,
+      tooltip: favori ? 'Favorilerden çıkar' : 'Favorilere ekle',
+      onPressed: () => context.read<FavorilerDurumu>().degistir(kod),
     );
   }
 }

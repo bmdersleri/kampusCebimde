@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../bilesenler/bos_durum.dart';
 import '../bilesenler/ders_karti.dart';
@@ -10,9 +11,7 @@ import '../veri/katalog_kaynagi.dart';
 import 'katalog_suzgeci.dart';
 
 class KatalogEkrani extends StatefulWidget {
-  const KatalogEkrani({super.key, required this.kaynak});
-
-  final KatalogKaynagi kaynak;
+  const KatalogEkrani({super.key});
 
   @override
   State<KatalogEkrani> createState() => _KatalogEkraniState();
@@ -67,9 +66,12 @@ class _KatalogEkraniState extends State<KatalogEkrani> {
 
   // #region katalog_listesi
   Widget _liste(List<Ders> dersler) {
-    final konumlar = {for (final (sira, ders) in dersler.indexed) ders.kod: sira};
+    final konumlar = {
+      for (final (sira, ders) in dersler.indexed) ders.kod: sira,
+    };
 
-    int? yeniSira(Key anahtar) => anahtar is ValueKey<String> ? konumlar[anahtar.value] : null;
+    int? yeniSira(Key anahtar) =>
+        anahtar is ValueKey<String> ? konumlar[anahtar.value] : null;
 
     Widget kart(BuildContext context, int sira) {
       final ders = dersler[sira];
@@ -111,10 +113,14 @@ class _KatalogEkraniState extends State<KatalogEkrani> {
     return Scaffold(
       appBar: AppBar(title: const Text('Kampüs Cebimde')),
       body: VeriYukleyici<List<Ders>>(
-        yukle: widget.kaynak.dersleriGetir,
+        yukle: () => context.read<KatalogKaynagi>().dersleriGetir(),
         hataMetni: 'Katalog yüklenemedi.',
         builder: (context, dersler) {
-          final gorunen = dersleriSuz(dersler, arama: _arama.text, donem: _donem);
+          final gorunen = dersleriSuz(
+            dersler,
+            arama: _arama.text,
+            donem: _donem,
+          );
           return Column(
             children: [
               _suzgecler(),

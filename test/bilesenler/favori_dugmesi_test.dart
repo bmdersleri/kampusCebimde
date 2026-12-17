@@ -1,52 +1,57 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kampus_cebimde/bilesenler/favori_dugmesi.dart';
+import 'package:kampus_cebimde/durum/favoriler_durumu.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
-Widget _sar(Widget cocuk) {
-  return MaterialApp(
-    home: Scaffold(body: Center(child: cocuk)),
+Widget _uygulama() {
+  return ChangeNotifierProvider<FavorilerDurumu>(
+    create: (_) => FavorilerDurumu(),
+    child: const MaterialApp(
+      home: Scaffold(
+        body: Column(
+          children: [
+            FavoriDugmesi(key: ValueKey('ilk'), kod: 'BLM301'),
+            FavoriDugmesi(key: ValueKey('ikinci'), kod: 'BLM301'),
+            FavoriDugmesi(key: ValueKey('diger'), kod: 'BLM303'),
+          ],
+        ),
+      ),
+    ),
   );
 }
 
+Finder _simge(String anahtar, IconData simge) => find.descendant(
+  of: find.byKey(ValueKey(anahtar)),
+  matching: find.byIcon(simge),
+);
+
 void main() {
-  testWidgets('dokunuş yıldızı doldurur, ikinci dokunuş boşaltır', (
+  testWidgets('aynı kodlu iki düğme aynı favori bilgisini gösterir', (
     tester,
   ) async {
-    await tester.pumpWidget(_sar(const FavoriDugmesi()));
-    expect(find.byIcon(Icons.star_border), findsOneWidget);
-    expect(find.byTooltip('Favorilere ekle'), findsOneWidget);
+    await tester.pumpWidget(_uygulama());
+    expect(find.byIcon(Icons.star_border), findsNWidgets(3));
+    expect(find.byTooltip('Favorilere ekle'), findsNWidgets(3));
 
-    await tester.tap(find.byType(FavoriDugmesi));
+    await tester.tap(find.byKey(const ValueKey('ilk')));
     await tester.pump();
-    expect(find.byIcon(Icons.star), findsOneWidget);
-    expect(find.byTooltip('Favorilerden çıkar'), findsOneWidget);
-
-    await tester.tap(find.byType(FavoriDugmesi));
-    await tester.pump();
-    expect(find.byIcon(Icons.star_border), findsOneWidget);
+    expect(_simge('ilk', Icons.star), findsOneWidget);
+    expect(_simge('ikinci', Icons.star), findsOneWidget);
+    expect(_simge('diger', Icons.star_border), findsOneWidget);
+    expect(find.byTooltip('Favorilerden çıkar'), findsNWidgets(2));
     expect(find.byTooltip('Favorilere ekle'), findsOneWidget);
   });
 
-  testWidgets('ebeveyn yeni bir FavoriDugmesi kurunca durum korunur', (
+  testWidgets('ikinci düğmeye dokunmak favoriyi iki düğmeden de kaldırır', (
     tester,
   ) async {
-    await tester.pumpWidget(_sar(const FavoriDugmesi()));
-    final ilkDugme = tester.widget<FavoriDugmesi>(find.byType(FavoriDugmesi));
-    final ilkDurum = tester.state(find.byType(FavoriDugmesi));
-
-    await tester.tap(find.byType(FavoriDugmesi));
+    await tester.pumpWidget(_uygulama());
+    await tester.tap(find.byKey(const ValueKey('ilk')));
     await tester.pump();
-    expect(find.byIcon(Icons.star), findsOneWidget);
-
-    final yeniDugme = FavoriDugmesi(key: ilkDugme.key);
-    await tester.pumpWidget(_sar(yeniDugme));
-
-    final simdikiDugme = tester.widget<FavoriDugmesi>(
-      find.byType(FavoriDugmesi),
-    );
-    expect(simdikiDugme, same(yeniDugme));
-    expect(simdikiDugme, isNot(same(ilkDugme)));
-    expect(tester.state(find.byType(FavoriDugmesi)), same(ilkDurum));
-    expect(find.byIcon(Icons.star), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('ikinci')));
+    await tester.pump();
+    expect(find.byIcon(Icons.star), findsNothing);
+    expect(find.byTooltip('Favorilere ekle'), findsNWidgets(3));
   });
 }

@@ -5,7 +5,11 @@ import '../model/model.dart';
 import 'not_dogrulama.dart';
 
 class NotEkleEkrani extends StatefulWidget {
-  const NotEkleEkrani({super.key, required this.dersKodu, this.saat = DateTime.now});
+  const NotEkleEkrani({
+    super.key,
+    required this.dersKodu,
+    this.saat = DateTime.now,
+  });
 
   final String dersKodu;
   final DateTime Function() saat;
@@ -53,8 +57,14 @@ class _NotEkleEkraniState extends State<NotEkleEkrani> {
         title: const Text('Not silinsin mi?'),
         content: const Text('Yazdığın metin silinecek.'),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Vazgeç')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Sil')),
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Vazgeç'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Sil'),
+          ),
         ],
       ),
     );
@@ -121,7 +131,10 @@ class _NotEkleEkraniState extends State<NotEkleEkrani> {
                 keyboardType: TextInputType.multiline,
                 minLines: 3,
                 maxLines: 6,
-                decoration: const InputDecoration(labelText: 'Not', border: OutlineInputBorder()),
+                decoration: const InputDecoration(
+                  labelText: 'Not',
+                  border: OutlineInputBorder(),
+                ),
               ),
             ),
             Row(

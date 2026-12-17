@@ -2,17 +2,35 @@
 library;
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kampus_cebimde/durum/favoriler_durumu.dart';
 import 'package:kampus_cebimde/ekranlar/program_ekrani.dart';
+import 'package:kampus_cebimde/model/model.dart';
 import 'package:kampus_cebimde/tema.dart';
+import 'package:kampus_cebimde/veri/katalog_kaynagi.dart';
+import 'package:kampus_cebimde/veri/ornek_veri.dart';
 import 'package:kampus_cebimde/veri/sahte_katalog_kaynagi.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import 'golden_yardimcisi.dart';
 
+FavorilerDurumu _butunGuzDersleri() {
+  final favoriler = FavorilerDurumu();
+  for (final ders in ornekDersler.donemin(Donem.guz)) {
+    favoriler.degistir(ders.kod);
+  }
+  return favoriler;
+}
+
 Widget _uygulama() {
-  return MaterialApp(
-    theme: uygulamaTemasi,
-    home: const ProgramEkrani(kaynak: SahteKatalogKaynagi()),
+  return MultiProvider(
+    providers: [
+      Provider<KatalogKaynagi>.value(value: const SahteKatalogKaynagi()),
+      ChangeNotifierProvider<FavorilerDurumu>(
+        create: (_) => _butunGuzDersleri(),
+      ),
+    ],
+    child: MaterialApp(theme: uygulamaTemasi, home: const ProgramEkrani()),
   );
 }
 

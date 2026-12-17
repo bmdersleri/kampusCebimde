@@ -8,10 +8,9 @@ import 'ekranlar/kabuk_ekrani.dart';
 import 'ekranlar/katalog_ekrani.dart';
 import 'ekranlar/not_ekle_ekrani.dart';
 import 'ekranlar/program_ekrani.dart';
-import 'veri/katalog_kaynagi.dart';
 
 // #region rota_tablosu
-GoRouter yonlendiriciOlustur(KatalogKaynagi kaynak) {
+GoRouter yonlendiriciOlustur() {
   return GoRouter(
     initialLocation: '/katalog',
     errorBuilder: _sayfaBulunamadi,
@@ -23,8 +22,8 @@ GoRouter yonlendiriciOlustur(KatalogKaynagi kaynak) {
             routes: [
               GoRoute(
                 path: '/katalog',
-                builder: (context, state) => KatalogEkrani(kaynak: kaynak),
-                routes: [_ayrintiRotasi(kaynak)],
+                builder: (context, state) => const KatalogEkrani(),
+                routes: [_ayrintiRotasi()],
               ),
             ],
           ),
@@ -32,7 +31,7 @@ GoRouter yonlendiriciOlustur(KatalogKaynagi kaynak) {
             routes: [
               GoRoute(
                 path: '/program',
-                builder: (context, state) => ProgramEkrani(kaynak: kaynak),
+                builder: (context, state) => const ProgramEkrani(),
               ),
             ],
           ),
@@ -40,7 +39,7 @@ GoRouter yonlendiriciOlustur(KatalogKaynagi kaynak) {
             routes: [
               GoRoute(
                 path: '/duyurular',
-                builder: (context, state) => DuyurularEkrani(kaynak: kaynak),
+                builder: (context, state) => const DuyurularEkrani(),
               ),
             ],
           ),
@@ -52,15 +51,16 @@ GoRouter yonlendiriciOlustur(KatalogKaynagi kaynak) {
 // #endregion rota_tablosu
 
 // #region ayrinti_rotasi
-GoRoute _ayrintiRotasi(KatalogKaynagi kaynak) {
+GoRoute _ayrintiRotasi() {
   return GoRoute(
     path: 'ders/:kod',
     builder: (context, state) =>
-        DersAyrintiEkrani(kaynak: kaynak, kod: state.pathParameters['kod']!),
+        DersAyrintiEkrani(kod: state.pathParameters['kod']!),
     routes: [
       GoRoute(
         path: 'not-ekle',
-        builder: (context, state) => NotEkleEkrani(dersKodu: state.pathParameters['kod']!),
+        builder: (context, state) =>
+            NotEkleEkrani(dersKodu: state.pathParameters['kod']!),
       ),
     ],
   );

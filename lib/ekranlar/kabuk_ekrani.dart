@@ -13,11 +13,21 @@ class KabukEkrani extends StatelessWidget {
       body: kabuk,
       bottomNavigationBar: NavigationBar(
         selectedIndex: kabuk.currentIndex,
-        onDestinationSelected: (i) => kabuk.goBranch(i, initialLocation: i == kabuk.currentIndex),
+        onDestinationSelected: (i) =>
+            kabuk.goBranch(i, initialLocation: i == kabuk.currentIndex),
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.view_list_outlined), label: 'Katalog'),
-          NavigationDestination(icon: Icon(Icons.calendar_view_week_outlined), label: 'Program'),
-          NavigationDestination(icon: Icon(Icons.campaign_outlined), label: 'Duyurular'),
+          NavigationDestination(
+            icon: Icon(Icons.view_list_outlined),
+            label: 'Katalog',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.calendar_view_week_outlined),
+            label: 'Program',
+          ),
+          NavigationDestination(
+            icon: Icon(Icons.campaign_outlined),
+            label: 'Duyurular',
+          ),
         ],
       ),
     );

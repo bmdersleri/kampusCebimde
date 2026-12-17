@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../bilesenler/duyuru_satiri.dart';
 import '../bilesenler/veri_yukleyici.dart';
@@ -7,16 +8,14 @@ import '../veri/katalog_kaynagi.dart';
 
 // #region duyurular_listesi
 class DuyurularEkrani extends StatelessWidget {
-  const DuyurularEkrani({super.key, required this.kaynak});
-
-  final KatalogKaynagi kaynak;
+  const DuyurularEkrani({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Duyurular')),
       body: VeriYukleyici<List<Duyuru>>(
-        yukle: kaynak.duyurulariGetir,
+        yukle: () => context.read<KatalogKaynagi>().duyurulariGetir(),
         hataMetni: 'Duyurular yüklenemedi.',
         builder: (context, duyurular) => ListView.separated(
           itemCount: duyurular.length,

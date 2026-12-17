@@ -2,13 +2,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:kampus_cebimde/bilesenler/ders_karti.dart';
 import 'package:kampus_cebimde/bilesenler/favori_dugmesi.dart';
+import 'package:kampus_cebimde/durum/favoriler_durumu.dart';
+import 'package:kampus_cebimde/ekranlar/ders_ayrinti_ekrani.dart';
 import 'package:kampus_cebimde/ekranlar/duyurular_ekrani.dart';
 import 'package:kampus_cebimde/ekranlar/not_ekle_ekrani.dart';
 import 'package:kampus_cebimde/ekranlar/program_ekrani.dart';
 import 'package:kampus_cebimde/main.dart';
+import 'package:kampus_cebimde/veri/katalog_kaynagi.dart';
 import 'package:kampus_cebimde/veri/sahte_katalog_kaynagi.dart';
 import 'package:kampus_cebimde/yonlendirme.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import 'ekran_goruntuleri/golden_yardimcisi.dart';
 
@@ -17,9 +21,19 @@ const _notMetni = 'Ara sınav 3. haftada.';
 
 Future<GoRouter> _uygulamayiAc(WidgetTester tester) async {
   telefonEkraniAyarla(tester);
-  final yonlendirici = yonlendiriciOlustur(const SahteKatalogKaynagi());
+  final yonlendirici = yonlendiriciOlustur();
   addTearDown(yonlendirici.dispose);
-  await tester.pumpWidget(KampusCebimdeUygulamasi(yonlendirici: yonlendirici));
+  await tester.pumpWidget(
+    MultiProvider(
+      providers: [
+        Provider<KatalogKaynagi>.value(value: const SahteKatalogKaynagi()),
+        ChangeNotifierProvider<FavorilerDurumu>(
+          create: (_) => FavorilerDurumu(),
+        ),
+      ],
+      child: KampusCebimdeUygulamasi(yonlendirici: yonlendirici),
+    ),
+  );
   await tester.pump(_bekleme);
   return yonlendirici;
 }
@@ -54,7 +68,9 @@ Future<void> _sekmeSec(WidgetTester tester, String etiket) async {
 }
 
 void main() {
-  testWidgets('katalog kartı ayrıntıyı açar, geri kataloğa döner', (tester) async {
+  testWidgets('katalog kartı ayrıntıyı açar, geri kataloğa döner', (
+    tester,
+  ) async {
     final yonlendirici = await _uygulamayiAc(tester);
     await _ayrintiyiAc(tester);
 
@@ -75,7 +91,9 @@ void main() {
     expect(find.byIcon(Icons.star), findsOneWidget);
   });
 
-  testWidgets('sekme değişince arama korunur, geri sekme değiştirmez', (tester) async {
+  testWidgets('sekme değişince arama korunur, geri sekme değiştirmez', (
+    tester,
+  ) async {
     final yonlendirici = await _uygulamayiAc(tester);
     await tester.enterText(find.byType(TextField), 'veri');
     await tester.pump();
@@ -89,7 +107,9 @@ void main() {
     expect(_konum(yonlendirici), '/katalog');
   });
 
-  testWidgets('etkin sekmeye yeniden dokunmak dalın kökünü açar', (tester) async {
+  testWidgets('etkin sekmeye yeniden dokunmak dalın kökünü açar', (
+    tester,
+  ) async {
     final yonlendirici = await _uygulamayiAc(tester);
     await _ayrintiyiAc(tester);
     await _sekmeSec(tester, 'Katalog');
@@ -97,7 +117,9 @@ void main() {
     expect(_konum(yonlendirici), '/katalog');
   });
 
-  testWidgets('dallar tembel kurulur ve ziyaret edilince ağaçta kalır', (tester) async {
+  testWidgets('dallar tembel kurulur ve ziyaret edilince ağaçta kalır', (
+    tester,
+  ) async {
     await _uygulamayiAc(tester);
     expect(find.byType(ProgramEkrani, skipOffstage: false), findsNothing);
     expect(find.byType(DuyurularEkrani, skipOffstage: false), findsNothing);
@@ -108,7 +130,9 @@ void main() {
     expect(find.byType(DersKarti, skipOffstage: false), findsWidgets);
   });
 
-  testWidgets('bilinmeyen ders kodu ile bilinmeyen yol ayrı gösterilir', (tester) async {
+  testWidgets('bilinmeyen ders kodu ile bilinmeyen yol ayrı gösterilir', (
+    tester,
+  ) async {
     final yonlendirici = await _uygulamayiAc(tester);
     yonlendirici.go('/katalog/ders/XYZ999');
     await tester.pump();
@@ -124,11 +148,23 @@ void main() {
     expect(find.byType(NavigationBar), findsNothing);
   });
 
-  testWidgets('ayrıntı adresi tek başına dersi ve katalog atasını açar', (tester) async {
+  testWidgets('ayrıntı adresi tek başına dersi ve katalog atasını açar', (
+    tester,
+  ) async {
     telefonEkraniAyarla(tester);
-    final yonlendirici = yonlendiriciOlustur(const SahteKatalogKaynagi());
+    final yonlendirici = yonlendiriciOlustur();
     addTearDown(yonlendirici.dispose);
-    await tester.pumpWidget(KampusCebimdeUygulamasi(yonlendirici: yonlendirici));
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          Provider<KatalogKaynagi>.value(value: const SahteKatalogKaynagi()),
+          ChangeNotifierProvider<FavorilerDurumu>(
+            create: (_) => FavorilerDurumu(),
+          ),
+        ],
+        child: KampusCebimdeUygulamasi(yonlendirici: yonlendirici),
+      ),
+    );
     yonlendirici.go('/katalog/ders/BLM305');
     await tester.pump();
     expect(find.byType(CircularProgressIndicator), findsWidgets);
@@ -152,7 +188,9 @@ void main() {
     expect(find.text('Not kaydedildi.'), findsOneWidget);
   });
 
-  testWidgets('geri isteği boş formu kapatır, dolu formda onay ister', (tester) async {
+  testWidgets('geri isteği boş formu kapatır, dolu formda onay ister', (
+    tester,
+  ) async {
     await _uygulamayiAc(tester);
     await _ayrintiyiAc(tester);
     await _formuAc(tester);
@@ -190,5 +228,49 @@ void main() {
     await _ayrintiyiAc(tester);
     expect(find.text(_notMetni), findsNothing);
     expect(find.text('Bu derse henüz not eklenmedi.'), findsOneWidget);
+  });
+
+  testWidgets('katalogdaki yıldız ayrıntıda ve programda görünür', (
+    tester,
+  ) async {
+    await _uygulamayiAc(tester);
+    final kart = find.byWidgetPredicate(
+      (widget) => widget is DersKarti && widget.ders.kod == 'BLM301',
+    );
+    await tester.tap(
+      find.descendant(of: kart, matching: find.byType(FavoriDugmesi)),
+    );
+    await tester.pump();
+    await _ayrintiyiAc(tester);
+
+    expect(
+      find.descendant(
+        of: find.byType(DersAyrintiEkrani),
+        matching: find.byTooltip('Favorilerden çıkar'),
+      ),
+      findsOneWidget,
+    );
+    await _sekmeSec(tester, 'Program');
+    expect(find.text('Henüz favori ders yok'), findsNothing);
+    expect(
+      find.descendant(
+        of: find.byType(ProgramEkrani),
+        matching: find.text('BLM301'),
+      ),
+      findsWidgets,
+    );
+  });
+
+  testWidgets('boş programdaki eylem kataloğu açar', (tester) async {
+    final yonlendirici = await _uygulamayiAc(tester);
+    await _sekmeSec(tester, 'Program');
+    expect(find.text('Henüz favori ders yok'), findsOneWidget);
+
+    await tester.tap(find.text('Kataloğa git'));
+    await tester.pump();
+    await tester.pump(_bekleme);
+    await tester.pumpAndSettle();
+    expect(_konum(yonlendirici), '/katalog');
+    expect(find.byType(DersKarti), findsWidgets);
   });
 }

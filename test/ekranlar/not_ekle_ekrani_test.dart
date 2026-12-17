@@ -7,7 +7,10 @@ import '../ekran_goruntuleri/golden_yardimcisi.dart';
 
 Widget _uygulama() => MaterialApp(
   theme: uygulamaTemasi,
-  home: NotEkleEkrani(dersKodu: 'BLM301', saat: () => DateTime(2027, 2, 15, 10, 30)),
+  home: NotEkleEkrani(
+    dersKodu: 'BLM301',
+    saat: () => DateTime(2027, 2, 15, 10, 30),
+  ),
 );
 
 String _alanMetni(WidgetTester tester) =>
@@ -25,7 +28,9 @@ void main() {
     expect(alan.focusNode.hasFocus, isTrue);
   });
 
-  testWidgets('metin varken yeniden kurulan form boş kaydı yine reddeder', (tester) async {
+  testWidgets('metin varken yeniden kurulan form boş kaydı yine reddeder', (
+    tester,
+  ) async {
     await tester.pumpWidget(_uygulama());
     await tester.enterText(find.byType(TextField), 'Ara sınav 3. haftada');
     await tester.pumpWidget(_uygulama());
@@ -47,7 +52,9 @@ void main() {
     expect(_alanMetni(tester), 'a' * 500);
   });
 
-  testWidgets('temizleme yalnızca Sil ile onaylandığında metni siler', (tester) async {
+  testWidgets('temizleme yalnızca Sil ile onaylandığında metni siler', (
+    tester,
+  ) async {
     await tester.pumpWidget(_uygulama());
     await tester.tap(find.text('Temizle'));
     await tester.pumpAndSettle();
@@ -69,21 +76,30 @@ void main() {
     expect(find.text('Not boş olamaz.'), findsNothing);
   });
 
-  testWidgets('klavye açılınca form gövdesi küçülür ve kaydırılır', (tester) async {
+  testWidgets('klavye açılınca form gövdesi küçülür ve kaydırılır', (
+    tester,
+  ) async {
     telefonEkraniAyarla(tester);
     await tester.pumpWidget(_uygulama());
-    await tester.enterText(find.byType(TextField), List.filled(6, 'Ders notu').join('\n'));
+    await tester.enterText(
+      find.byType(TextField),
+      List.filled(6, 'Ders notu').join('\n'),
+    );
     tester.view.viewInsets = const FakeViewPadding(bottom: 1650);
     await tester.pump();
 
     final govde = find.byType(SingleChildScrollView);
     expect(tester.takeException(), isNull);
     expect(tester.getSize(govde).height, 194);
-    final kaydirma = tester.state<ScrollableState>(find.byType(Scrollable).first);
+    final kaydirma = tester.state<ScrollableState>(
+      find.byType(Scrollable).first,
+    );
     expect(kaydirma.position.maxScrollExtent, greaterThan(0));
   });
 
-  testWidgets('klavye açılınca kaydırmasız Column alttan taşar', (tester) async {
+  testWidgets('klavye açılınca kaydırmasız Column alttan taşar', (
+    tester,
+  ) async {
     telefonEkraniAyarla(tester);
     await tester.pumpWidget(
       MaterialApp(
@@ -101,6 +117,9 @@ void main() {
     final ilkSatir = tester.takeException().toString().split('\n').first;
     expect(ilkSatir, contains('overflowed'));
     expect(ilkSatir, contains('on the bottom'));
-    expect(ilkSatir, contains('A RenderFlex overflowed by 200 pixels on the bottom.'));
+    expect(
+      ilkSatir,
+      contains('A RenderFlex overflowed by 200 pixels on the bottom.'),
+    );
   });
 }
